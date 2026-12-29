@@ -1,0 +1,18 @@
+node_modules/
+*.local
+*.log
+.DS_Store
+.claude/
+
+# PNG-оригінали
+/assets/PNG/
+/assets/categories/PNG/
+
+# Важкі варіанти банерів, які сторінка не використовує
+/assets/WEBP/*_clear.webp
+!/assets/WEBP/Banner_4840_clear.webp
+/assets/WEBP/*_original.webp
+/assets/WEBP/*_no filament.webp
+
+# Скриншоти перевірки сторінки
+/audit-screenshots/

@@ -1,0 +1,202 @@
+/*
+ * Плавні анімації інтерфейсу. Підключає useUiMotion.js, він же додає клас
+ * .ui-motion на <html>. Рухаються лише transform і opacity (і висота у FAQ):
+ * тіні, заливки й рамки фокуса — псевдоелементи, що проявляються через opacity.
+ */
+
+/* ── Поява при прокрутці: місце вже зайняте, змінюється лише видимість ── */
+html.ui-motion .ui-reveal-pending {
+  opacity: 0;
+}
+
+/* ── Фокус клавіатурою: у FAQ рамка обводить питання разом із відповіддю ── */
+html.ui-motion :is(.card__buy, .all-promotions, .arrow, .dot) {
+  position: relative;
+}
+
+html.ui-motion :is(.card__buy, .all-promotions, .arrow, .dot, .faq__item)::after {
+  position: absolute;
+  inset: -7px;
+  border: 3px solid var(--color-yellow);
+  border-radius: inherit;
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+
+/* Кнопка на світлій картці */
+html.ui-motion .card__buy::after {
+  border-color: var(--color-text-dark);
+}
+
+/* Прозорий outline лишається для режиму високого контрасту Windows */
+html.ui-motion :is(.card__buy, .all-promotions, .arrow, .dot, .faq__question):focus-visible {
+  outline-color: transparent;
+}
+
+html.ui-motion :is(.card__buy, .all-promotions, .arrow, .dot):focus-visible::after,
+html.ui-motion .faq__item:has(> .faq__question:focus-visible)::after {
+  opacity: 1;
+}
+
+/* ── FAQ ── */
+html.ui-motion .faq__item {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Світле тло відкритого питання */
+html.ui-motion .faq__item::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-faq-open);
+  opacity: 0;
+  content: '';
+  transition: opacity 0.3s ease-in-out;
+}
+
+html.ui-motion .faq__item.ui-faq-open::before {
+  opacity: 1;
+}
+
+html.ui-motion .faq__item[open] {
+  background: var(--color-faq);
+}
+
+/* Колір тексту перемикається посередині зміни тла */
+html.ui-motion .faq__title {
+  color: var(--color-text);
+  transition: color 0s 0.15s;
+}
+
+html.ui-motion .faq__item.ui-faq-open .faq__title {
+  color: var(--color-text-dark);
+}
+
+html.ui-motion .faq__icon {
+  transition: transform 0.3s ease-in-out;
+}
+
+html.ui-motion .faq__item.ui-faq-open .faq__icon {
+  transform: rotate(180deg);
+}
+
+html.ui-motion .faq__item[open]:not(.ui-faq-open) .faq__question:not(:hover) .faq__icon {
+  background: none;
+  color: var(--color-yellow-soft);
+}
+
+/* Вертикальна риска плюса стискається, і плюс стає мінусом */
+html.ui-motion .faq__icon::after {
+  display: block;
+  transition: transform 0.3s ease-in-out;
+}
+
+html.ui-motion .faq__item.ui-faq-open .faq__icon::after {
+  transform: translate(-50%, -50%) scaleY(0);
+}
+
+/* Під час руху відповідь обрізається знизу, рамка фокуса лишається видимою */
+html.ui-motion .faq__item.ui-faq-moving {
+  clip-path: inset(-10px);
+}
+
+/*
+ * ── Hover картки з макета: помаранчева рамка й теплий відтінок знизу праворуч ──
+ * Градієнт не інтерполюється, тому він тут — незмінна маска, а плавно
+ * змінюється лише background-color під нею. Позиція, розмір і тінь не змінюються.
+ */
+@media (hover: hover) {
+  html.ui-motion li > :is(.card, .slide) {
+    --hover-mask: linear-gradient(152.7deg, transparent 62.3%, #000 182.6%);
+
+    isolation: isolate;
+    transition: border-color 0.25s ease;
+  }
+
+  /* Широка картка каруселі */
+  html.ui-motion li[aria-current] > .slide {
+    --hover-mask: linear-gradient(146.3deg, transparent 54.7%, #000 127.9%);
+  }
+
+  html.ui-motion li > :is(.card, .slide)::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: calc(var(--radius-card) - 1px);
+    content: '';
+    pointer-events: none;
+    mask-image: var(--hover-mask);
+    transition: background-color 0.25s ease;
+  }
+
+  html.ui-motion li > :is(.card, .slide):hover {
+    border-color: var(--color-card-border-hover);
+  }
+
+  html.ui-motion li > :is(.card, .slide):hover::before {
+    background-color: var(--color-card-hover);
+  }
+}
+
+/* ── Hover кнопок: лише миша або тачпад ── */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.ui-motion :is(.card__buy, .all-promotions, .arrow) {
+    isolation: isolate;
+    transition: transform 0.2s ease-out;
+  }
+
+  /* Заливка hover проявляється замість миттєвої зміни кольору */
+  html.ui-motion :is(.card__buy, .all-promotions, .arrow)::before {
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-yellow-hover);
+    opacity: 0;
+    content: '';
+    transition: opacity 0.2s ease-out;
+  }
+
+  html.ui-motion .arrow::before {
+    background: var(--color-yellow-soft);
+  }
+
+  html.ui-motion :is(.card__buy, .all-promotions, .arrow):hover {
+    transform: scale(1.03);
+  }
+
+  html.ui-motion :is(.card__buy, .all-promotions, .arrow):hover::before {
+    opacity: 1;
+  }
+
+  html.ui-motion :is(.card__buy, .all-promotions, .arrow):active::before {
+    background: var(--color-yellow-active);
+  }
+
+  html.ui-motion .card__buy:hover {
+    background: var(--color-yellow);
+  }
+
+  /* Напис темнішає, коли заливка вже проступила */
+  html.ui-motion :is(.all-promotions, .arrow):hover {
+    background: none;
+    transition:
+      transform 0.2s ease-out,
+      color 0s 0.06s;
+  }
+}
+
+/* ── Натискання: сенсорні екрани ── */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  html.ui-motion :is(.card__buy, .all-promotions, .arrow) {
+    transition: transform 0.15s ease-out;
+  }
+
+  html.ui-motion :is(.card__buy, .all-promotions, .arrow):active {
+    transform: scale(0.98);
+  }
+}

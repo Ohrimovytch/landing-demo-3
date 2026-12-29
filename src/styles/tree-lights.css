@@ -1,0 +1,71 @@
+/* Світло на ялинці банера. Елементи й анімацію додає useTreeLights.js */
+
+/* Мобільна ялинка — зменшена десктопна, тож шар повторює її масштаб і зсув */
+.hero__lights {
+  position: absolute;
+  top: 37.17%;
+  left: -86.87%;
+  width: 224.69%;
+  aspect-ratio: 1920 / 897;
+  pointer-events: none;
+}
+
+.hero__light {
+  /* Сяйво ширше за саму лампочку (--size) у стільки разів */
+  --glow: 1.8;
+  --diameter: calc(var(--size) * var(--glow));
+
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  width: calc(var(--diameter) * 1%);
+  aspect-ratio: 1;
+
+  /* Відсотки margin рахуються від ширини шару, як і розмір */
+  margin: calc(var(--diameter) * -0.5%) 0 0 calc(var(--diameter) * -0.5%);
+  border-radius: 50%;
+
+  /* Яскравість без анімації, зокрема за prefers-reduced-motion */
+  opacity: 0.75;
+  background: radial-gradient(
+    closest-side,
+    #fff6dc,
+    var(--color) 16%,
+    color-mix(in srgb, var(--color) 55%, transparent) 32%,
+    color-mix(in srgb, var(--color) 18%, transparent) 60%,
+    transparent
+  );
+}
+
+/* Вимкнене, доки курсор не поруч; opacity і transform задає useLightsCursor.js */
+.hero__light--cursor {
+  opacity: 0;
+}
+
+.hero__light--star {
+  --glow: 1;
+
+  background: radial-gradient(
+    closest-side,
+    rgb(255 232 170 / 0.75),
+    rgb(255 190 92 / 0.4) 35%,
+    transparent
+  );
+}
+
+/* На десктопі шар збігається з .hero__scene */
+@media (min-width: 600px) {
+  .hero__lights {
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+  }
+}
+
+@media (min-width: 1921px) {
+  .hero__lights {
+    width: max(1920px, 39.67vw);
+  }
+}

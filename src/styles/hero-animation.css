@@ -1,0 +1,11 @@
+/* Стилі появи тексту банера. Класи додає useHeroAnimation.js,
+   тож без нього банер одразу показаний у фінальному стані. */
+
+/* Поки вантажаться шрифти й зображення */
+.hero--pending [data-hero] {
+  opacity: 0;
+}
+
+.hero--animating [data-hero] {
+  will-change: transform, opacity;
+}

@@ -1,0 +1,4 @@
+/* Слова, до яких ще не дійшла черга. Діапазон задає useWordReveal.js, колір із Figma */
+::highlight(word-reveal-pending) {
+  color: #2a2b38;
+}
