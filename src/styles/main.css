@@ -5,40 +5,37 @@
   --color-text: #fff;
   --color-text-dark: #010612;
   --color-text-answer: #111;
-  --pill-bg: #41272a;
-  --pill-bg-hover: #563439;
-  --color-pill-border: #4b3438;
-  --color-panel: #402629;
-  --color-card: #f7f2e6;
-  --color-card-border: #24151d;
-  --color-card-hover: #ffc1a7;
-  --color-card-border-hover: #ff5c2b;
+  --color-category: rgb(21 23 29 / 0.5);
+  --color-category-border: #0e0f1b;
+  --color-border-hover: #131f67;
+  --color-card: #13151b;
+  --color-card-border: #181e2d;
   --color-faq: #13151b;
   --color-faq-hover: #1f222b;
   --color-faq-open: #f7f8fa;
-  --color-yellow: #ffda3d;
-  --color-yellow-soft: #fcda4b;
-  --color-yellow-hover: #ffc515;
-  --color-yellow-active: #f0b400;
-  --color-muted: #64849e;
-  /* У макеті #ef7136; затемнено, щоб дрібний текст мав контраст понад 4.5:1 */
-  --color-sale: #b8430f;
+  --color-blue: #3249db;
+  --color-blue-hover: #2032a9;
+  --color-gold: #ffca76;
+  --color-gold-hover: #ffb54c;
+  --color-ticker: #000714;
+  --color-sale: #ff7145;
+
+  /* Світіння при наведенні на картки, центр і розмір з макета */
+  --hover-glow: radial-gradient(143% 98% at 47% 58%, rgb(154 167 250 / 0.1), rgb(154 167 250 / 0));
 
   /* Шрифти */
-  --font-display: 'Fixel Display', system-ui, sans-serif;
   --font-body: 'Montserrat', system-ui, sans-serif;
-  --font-accent: 'Raleway', system-ui, sans-serif;
+  --font-ticker: 'Unbounded', system-ui, sans-serif;
   --size-heading: 1.25rem;
 
   /* Відступи та розміри */
-  --container: 1440px;
+  --container: 1654px;
   --gutter: 16px;
   --section-gap: 64px;
   --heading-gap: 24px;
   --grid-gap: 8px;
   --radius-card: 8px;
   --radius-panel: 16px;
-  --radius-pill: 100px;
 }
 
 @media (min-width: 768px) {
@@ -54,7 +51,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --size-heading: 2.25rem;
+    --size-heading: 2rem;
     --gutter: 48px;
     --section-gap: 128px;
     --heading-gap: 48px;
@@ -109,7 +106,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-yellow);
+  outline: 3px solid var(--color-gold);
   outline-offset: 3px;
 }
 
@@ -122,16 +119,10 @@ button {
 
 .section-heading {
   margin-bottom: var(--heading-gap);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--size-heading);
   font-weight: 700;
   text-align: center;
-}
-
-@media (min-width: 768px) {
-  .section-heading {
-    text-align: left;
-  }
 }
 
 .visually-hidden {

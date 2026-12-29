@@ -1,34 +1,19 @@
 <script setup>
 import { useTemplateRef } from 'vue'
-import bgMobile375 from '../../assets/optimized/hero/bg-mobile-375.webp'
-import bgMobile750 from '../../assets/optimized/hero/bg-mobile-750.webp'
-import productsMobile375 from '../../assets/optimized/hero/fg-products-mobile-375.webp'
-import productsMobile750 from '../../assets/optimized/hero/fg-products-mobile-750.webp'
-import clear1920 from '../../assets/optimized/hero/bg-1920.webp'
-import clear2560 from '../../assets/optimized/hero/bg-2560.webp'
-import clear4840 from '../../assets/optimized/hero/bg-4840.webp'
-import products1920 from '../../assets/optimized/hero/fg-products-1920.webp'
-import products2560 from '../../assets/optimized/hero/fg-products-2560.webp'
-import confetti from '../../assets/optimized/hero/confetti.webp'
-import confettiMobile375 from '../../assets/optimized/hero/confetti-mobile-375.webp'
-import confettiMobile750 from '../../assets/optimized/hero/confetti-mobile-750.webp'
-import spoolLeft from '../../assets/optimized/hero/spool-left.webp'
-import spoolRight from '../../assets/optimized/hero/spool-right.webp'
-import shadowLeft from '../../assets/optimized/hero/shadow-left.webp'
-import shadowRight from '../../assets/optimized/hero/shadow-right.webp'
-import sale from '../../assets/optimized/Sale.svg'
+import banner375 from '../../assets/optimized/Banner_375.webp'
+import banner750 from '../../assets/optimized/Banner_750.webp'
+import banner1920 from '../../assets/optimized/Banner_1920.webp'
+import banner2560 from '../../assets/optimized/Banner_2560.webp'
+import banner4840 from '../../assets/optimized/Banner_4840.webp'
+import titleImage from '../../assets/optimized/Title.webp'
+import HeroBursts from './HeroBursts.vue'
 import { hero } from '../data/content.js'
+import { SPARK_COUNT, useTitleShine } from '../composables/useTitleShine.js'
 import { useHeroAnimation } from '../composables/useHeroAnimation.js'
-import { useTreeLights } from '../composables/useTreeLights.js'
 import { useWideImage } from '../composables/useWideImage.js'
 
-// До 600px котушки вже є в шарі товарів, тож окремі файли не завантажуються
-const EMPTY_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
-const mobileOnly = '(max-width: 599.98px)'
-
-const bannerRef = useTemplateRef('banner')
-useHeroAnimation(bannerRef)
-useTreeLights(bannerRef)
+useHeroAnimation(useTemplateRef('banner'))
+useTitleShine(useTemplateRef('title'))
 const { pageLoaded, wideMedia } = useWideImage()
 </script>
 
@@ -42,26 +27,26 @@ const { pageLoaded, wideMedia } = useWideImage()
       <source
         v-if="pageLoaded"
         :media="wideMedia"
-        :srcset="clear4840"
+        :srcset="banner4840"
         width="4840"
         height="897"
       >
       <source
         media="(min-width: 1921px)"
-        :srcset="clear2560"
+        :srcset="banner2560"
         width="2560"
         height="897"
       >
       <source
         media="(min-width: 600px)"
-        :srcset="clear1920"
+        :srcset="banner1920"
         width="1920"
         height="897"
       >
       <img
         class="hero__image"
-        :src="bgMobile375"
-        :srcset="`${bgMobile375} 375w, ${bgMobile750} 750w`"
+        :src="banner375"
+        :srcset="`${banner375} 375w, ${banner750} 750w`"
         sizes="100vw"
         width="750"
         height="1236"
@@ -69,142 +54,72 @@ const { pageLoaded, wideMedia } = useWideImage()
         fetchpriority="high"
       >
     </picture>
-    <div class="hero__scene">
-      <picture>
-        <source
-          :media="mobileOnly"
-          :srcset="`${confettiMobile375} 375w, ${confettiMobile750} 750w`"
-          sizes="100vw"
-          width="750"
-          height="1236"
-        >
-        <img
-          class="hero__confetti"
-          :src="confetti"
-          width="2128"
-          height="610"
-          alt=""
-        >
-      </picture>
-      <picture>
-        <source
-          :media="mobileOnly"
-          :srcset="`${productsMobile375} 375w, ${productsMobile750} 750w`"
-          sizes="100vw"
-          width="750"
-          height="1236"
-        >
-        <source
-          media="(min-width: 1921px)"
-          :srcset="products2560"
-          width="2560"
-          height="897"
-        >
-        <img
-          class="hero__products"
-          :src="products1920"
-          width="1920"
-          height="897"
-          alt=""
-        >
-      </picture>
-      <div class="hero__behind-printer">
-        <picture>
-          <source
-            :media="mobileOnly"
-            :srcset="EMPTY_IMAGE"
-          >
-          <img
-            class="hero__layer hero__shadow-left"
-            :src="shadowLeft"
-            width="548"
-            height="216"
-            alt=""
-          >
-        </picture>
-        <picture>
-          <source
-            :media="mobileOnly"
-            :srcset="EMPTY_IMAGE"
-          >
-          <img
-            class="hero__layer hero__spool-left"
-            :src="spoolLeft"
-            width="162"
-            height="202"
-            alt=""
-          >
-        </picture>
-      </div>
-      <div>
-        <picture>
-          <source
-            :media="mobileOnly"
-            :srcset="EMPTY_IMAGE"
-          >
-          <img
-            class="hero__layer hero__shadow-right"
-            :src="shadowRight"
-            width="165"
-            height="106"
-            alt=""
-          >
-        </picture>
-        <picture>
-          <source
-            :media="mobileOnly"
-            :srcset="EMPTY_IMAGE"
-          >
-          <img
-            class="hero__layer hero__spool-right"
-            :src="spoolRight"
-            width="176"
-            height="193"
-            alt=""
-          >
-        </picture>
-      </div>
-    </div>
-    <div class="container hero__content">
-      <p
-        class="hero__eyebrow"
-        data-hero="text"
-      >
-        {{ hero.eyebrow }}
-      </p>
+    <HeroBursts />
+    <div class="hero__text">
       <h1
         id="hero-title"
+        ref="title"
         class="hero__title"
-      >
-        <template
-          v-for="line in hero.titleLines"
-          :key="line"
-        >
-          <span data-hero="text">{{ line }}</span>{{ ' ' }}
-        </template>
-      </h1>
-      <img
-        class="hero__sale"
         data-hero="text"
-        :src="sale"
-        width="302"
-        height="84"
-        :alt="hero.saleAlt"
       >
+        <img
+          class="hero__title-image"
+          :src="titleImage"
+          width="581"
+          height="370"
+          :alt="hero.titleAlt"
+        >
+        <span
+          class="shine"
+          :style="{ maskImage: `url(${titleImage})` }"
+          aria-hidden="true"
+        >
+          <span class="shine__auto">
+            <span class="shine__band" />
+          </span>
+          <span class="shine__spot" />
+          <span
+            v-for="spark in SPARK_COUNT"
+            :key="spark"
+            class="shine__spark"
+          />
+        </span>
+      </h1>
+      <p
+        class="hero__subtitle"
+        data-hero="text"
+      >
+        {{ hero.subtitle }}
+      </p>
     </div>
   </section>
 </template>
 
 <style scoped>
+/*
+ * --u — один піксель макета. Усі розміри й відступи тексту в ньому, тому між
+ * розмірами макета текст змінюється плавно, разом із картинкою банера.
+ */
 .hero {
   position: relative;
   aspect-ratio: 375 / 618;
+  background: var(--color-ticker);
   overflow: hidden;
 }
 
-.hero__image,
-.hero__confetti,
-.hero__products {
+/* Над світлом курсора. Контейнер саме тут: на .hero він замкнув би z-index у собі */
+.hero__text {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: inline-size;
+}
+
+.hero__text > * {
+  --u: calc(100cqw / 375);
+}
+
+.hero__image {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -212,50 +127,121 @@ const { pageLoaded, wideMedia } = useWideImage()
   object-fit: cover;
 }
 
-.hero__scene {
+/* Макет 375: x 55, y 54, 264 × 168 */
+.hero__title {
+  position: absolute;
+  top: calc(54 * var(--u));
+  left: calc(50% - 132.5 * var(--u));
+  width: calc(264 * var(--u));
+  aspect-ratio: 581 / 370;
+}
+
+.hero__title-image {
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Макет 375: 14px, y 236–270. Прив'язано до центру підпису: на вузьких екранах
+ * текст не дрібніший за 12px і росте від центру в обидва боки
+ */
+.hero__subtitle {
+  position: absolute;
+  top: calc(253.12 * var(--u));
+  left: calc(50% - 0.5 * var(--u));
+  font-size: max(12px, 14 * var(--u));
+  font-weight: 600;
+  line-height: 1.2083;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: pre;
+  translate: -50% -50%;
+}
+
+/* ── Блиск: видно лише там, де непрозорий сам заголовок ── */
+.shine {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  mask-size: 100% 100%;
+  pointer-events: none;
 }
 
-/* Окремі котушки й тіні потрібні лише на горизонтальному банері */
-.hero__layer {
-  display: none;
+.shine__auto {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease;
 }
 
-.hero__content {
-  position: relative;
-  padding-top: 10vw;
-  padding-inline: 8.5vw;
+.shine__band {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgb(255 250 235 / 0.25) 38%,
+    rgb(255 255 255 / 0.62) 50%,
+    rgb(255 250 235 / 0.25) 62%,
+    transparent 78%
+  );
+  transform: translateX(-105%);
+  animation: title-shine 4s ease-in-out 1.2s infinite paused;
 }
 
-.hero__eyebrow {
-  width: fit-content;
-  padding: 0.65em 1.3em;
-  border: 1px solid var(--color-yellow-soft);
-  border-radius: var(--radius-pill);
-  color: var(--color-yellow-soft);
-  font-family: var(--font-accent);
-  font-size: 3.1vw;
-  font-weight: 800;
-  line-height: 0.9;
-  text-transform: uppercase;
+.shine--visible .shine__band {
+  animation-play-state: running;
 }
 
-.hero__title {
-  margin-block: 5.3vw;
-  font-family: var(--font-display);
-  font-size: 11.4vw;
-  font-weight: 700;
-  line-height: 0.9;
+/* Положення й появу під курсором задає useTitleShine.js */
+.shine__spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44%;
+  aspect-ratio: 1;
+  margin: -22% 0 0 -22%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.55),
+    rgb(255 250 235 / 0.3) 35%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
-.hero__title span {
-  display: block;
+.shine--cursor .shine__auto {
+  opacity: 0;
 }
 
-.hero__sale {
-  width: 38.6vw;
-  height: auto;
+.shine--cursor .shine__spot {
+  opacity: 1;
+}
+
+.shine__spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9%;
+  aspect-ratio: 1;
+  margin: -4.5% 0 0 -4.5%;
+  background: #fff;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  opacity: 0;
+}
+
+@keyframes title-shine {
+  80%,
+  100% {
+    transform: translateX(230%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine {
+    display: none;
+  }
 }
 
 @media (min-width: 600px) {
@@ -263,116 +249,45 @@ const { pageLoaded, wideMedia } = useWideImage()
     aspect-ratio: 1920 / 897;
   }
 
-  .hero__content {
-    padding-top: min(8.6vw, 165px);
-    padding-inline: var(--gutter);
+  .hero__text > * {
+    --u: calc(100cqw / 1920);
   }
 
-  .hero__eyebrow {
-    font-size: clamp(0.6875rem, 1.1vw, 1.3125rem);
-  }
-
+  /* Макет 1920: x 669, y 148, 581 × 370. На 2560 і 4840 той самий зсув від центру */
   .hero__title {
-    margin-block: min(2vw, 38px);
-    font-size: min(4vw, 77px);
+    top: calc(148 * var(--u));
+    left: calc(50% - 291 * var(--u));
+    width: calc(581 * var(--u));
   }
 
-  .hero__sale {
-    width: min(13.7vw, 262px);
-  }
-}
-
-/* Координати шарів у відсотках від банера 1920 × 897 */
-@media (min-width: 600px) {
-  .hero__scene {
-    inset: 50% auto auto 50%;
-    width: 100%;
-    aspect-ratio: 1920 / 897;
-    transform: translate(-50%, -50%);
-  }
-
-  /* Синя котушка стоїть за принтером: обрізаємо її по лівому краю корпусу */
-  .hero__behind-printer {
-    position: absolute;
-    inset: 0;
-    clip-path: polygon(-100% 0, 47.14% 0, 47.14% 80%, 50.6% 100%, -100% 100%);
-  }
-
-  /* Місце з макета: 242px від лівого краю сцени. Правий край виходить за сцену 1920px */
-  .hero__confetti {
-    inset: 0 auto auto 12.6%;
-    width: 110.83%;
-    height: auto;
-    max-width: none;
-  }
-
-  .hero__layer {
-    position: absolute;
-    display: block;
-    height: auto;
-  }
-
-  /* Місце шару 4840 × 897 по центру; файли містять його середину шириною 1920 або
-     2560px. Там є й котушки з тінями, тож лишаємо тільки контур принтера, монітора
-     та інвертора */
-  .hero__products {
-    inset: 0 auto auto -76.04%;
-    width: 252.08%;
-    height: auto;
-    max-width: none;
-    aspect-ratio: 4840 / 897;
-    object-fit: contain;
-    clip-path: polygon(
-      48.86% 39.69%, 50.21% 23.86%, 56.16% 23.52%, 56.36% 29.88%, 56.36% 45.93%, 60.54% 48.27%,
-      60.54% 17.28%, 66.9% 17.5%, 66.9% 61.09%, 64.36% 61.09%, 64.36% 78.6%, 62.15% 78.6%,
-      62.15% 72.02%, 58.99% 72.8%, 58.99% 81.38%, 60.95% 82.72%, 57.93% 85.95%, 56.82% 82.72%,
-      58.16% 81.16%, 58.16% 73.02%, 56.36% 73.58%, 56.36% 79.6%, 53.68% 82.05%, 48.86% 80.94%
-    );
-  }
-
-  .hero__spool-left {
-    top: 59.42%;
-    left: 39.48%;
-    width: 8.44%;
-  }
-
-  .hero__spool-right {
-    top: 60.98%;
-    left: 87.81%;
-    width: 9.17%;
-  }
-
-  /* Маска лишає тінь позаду золотої кульки */
-  .hero__shadow-left {
-    top: 70.57%;
-    left: 23.75%;
-    width: 28.54%;
-    opacity: 0.5;
-    mask-image: radial-gradient(ellipse 4.3% 10.9% at 47.1% 56.5%, transparent 96%, #000);
-  }
-
-  .hero__shadow-right {
-    top: 76.03%;
-    left: 86.98%;
-    width: 8.59%;
+  /* Макет 1920: 24px, y 542–600 */
+  .hero__subtitle {
+    top: calc(571 * var(--u));
+    font-size: max(12px, 24 * var(--u));
   }
 }
 
-@media (min-width: 1024px) {
-  .hero__eyebrow {
-    border-width: 2px;
-  }
-}
-
+/* Від 1920 до 4840 банер лише відкриває більше країв, розмір сцени сталий */
 @media (min-width: 1921px) {
   .hero {
     aspect-ratio: auto;
     height: 897px;
   }
 
-  /* Після 4840px фон масштабується, шари — разом із ним */
-  .hero__scene {
-    width: max(1920px, 39.67vw);
+  .hero__text > * {
+    --u: 1px;
+  }
+}
+
+/* Ширше за макет банер росте цілим */
+@media (min-width: 4841px) {
+  .hero {
+    aspect-ratio: 4840 / 897;
+    height: auto;
+  }
+
+  .hero__text > * {
+    --u: calc(100cqw / 4840);
   }
 }
 </style>

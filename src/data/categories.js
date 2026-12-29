@@ -1,16 +1,16 @@
-import monitor from '../../assets/optimized/categories/Monitor.webp'
-import gamingPc from '../../assets/optimized/categories/PC_2.webp'
-import printer from '../../assets/optimized/categories/3D printer.webp'
-import filament from '../../assets/optimized/categories/Filament.webp'
-import inverter from '../../assets/optimized/categories/Invertor.webp'
-import battery from '../../assets/optimized/categories/Accumulator.webp'
+import computers from '../../assets/optimized/categories/computers.webp'
+import printers from '../../assets/optimized/categories/printers.webp'
+import monitors from '../../assets/optimized/categories/monitors.webp'
+import laptops from '../../assets/optimized/categories/laptops.webp'
+import powerStations from '../../assets/optimized/categories/power-stations.webp'
 import { categoryUrls } from './links.js'
 
+// Категорія без фото показує стрілку
 export const categories = [
-  { id: 'monitors', name: 'Monitory', image: monitor, alt: 'Monitor gamingowy', url: categoryUrls.monitors },
-  { id: 'gaming-pcs', name: 'Komputery gamingowe', image: gamingPc, alt: 'Biały komputer gamingowy', url: categoryUrls.gamingPcs },
-  { id: 'printers', name: 'Drukarki 3D', image: printer, alt: 'Drukarka 3D', url: categoryUrls.printers },
-  { id: 'print-materials', name: 'Materiały do druku 3D', image: filament, alt: 'Szpula filamentu', url: categoryUrls.printMaterials },
-  { id: 'inverters', name: 'Falowniki', image: inverter, alt: 'Falownik hybrydowy', url: categoryUrls.inverters },
-  { id: 'batteries', name: 'Akumulatory', image: battery, alt: 'Magazyn energii', url: categoryUrls.batteries },
+  { id: 'computers', name: 'Комп’ютери', image: computers, alt: 'Білий ігровий комп’ютер', url: categoryUrls.computers },
+  { id: 'printers', name: '3Д принтери', image: printers, alt: '3Д принтер', url: categoryUrls.printers },
+  { id: 'monitors', name: 'Монітори', image: monitors, alt: 'Вигнутий ігровий монітор', url: categoryUrls.monitors },
+  { id: 'laptops', name: 'Ноутбуки', image: laptops, alt: 'Ігровий ноутбук', url: categoryUrls.laptops },
+  { id: 'power-stations', name: 'Зарядні станції', image: powerStations, alt: 'Зарядна станція Bluetti', url: categoryUrls.powerStations },
+  { id: 'all', name: 'Усі категорії', url: categoryUrls.all },
 ]

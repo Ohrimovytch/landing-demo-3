@@ -1,17 +1,17 @@
 // Усі посилання сторінки зібрані тут.
 // TODO: замінити кожну заглушку '#' на реальну адресу сторінки магазину.
 
-export const shopUrl = 'https://movecenter.eu/'
+export const shopUrl = 'https://artline.ua/'
 
 export const allPromotionsUrl = '#' // TODO: сторінка всіх акцій
 
 export const categoryUrls = {
-  monitors: '#', // TODO
-  gamingPcs: '#', // TODO
+  computers: '#', // TODO
   printers: '#', // TODO
-  printMaterials: '#', // TODO
-  inverters: '#', // TODO
-  batteries: '#', // TODO
+  monitors: '#', // TODO
+  laptops: '#', // TODO
+  powerStations: '#', // TODO
+  all: '#', // TODO: сторінка всіх категорій
 }
 
 export const productUrls = {

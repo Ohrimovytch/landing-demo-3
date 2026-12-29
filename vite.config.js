@@ -8,13 +8,13 @@ const HERO_PRELOADS = [
   {
     media: '(max-width: 599.98px)',
     sizes: '100vw',
-    files: { 'bg-mobile-375.webp': '375w', 'bg-mobile-750.webp': '750w' },
+    files: { 'Banner_375.webp': '375w', 'Banner_750.webp': '750w' },
   },
   {
     media: '(min-width: 600px) and (max-width: 1920.98px)',
-    files: { 'bg-1920.webp': '1x' },
+    files: { 'Banner_1920.webp': '1x' },
   },
-  { media: '(min-width: 1921px)', files: { 'bg-2560.webp': '1x' } },
+  { media: '(min-width: 1921px)', files: { 'Banner_2560.webp': '1x' } },
 ]
 
 function preloadHero() {
@@ -26,7 +26,7 @@ function preloadHero() {
       handler(html, { bundle }) {
         const findUrl = (name) => {
           const file = Object.values(bundle).find((asset) =>
-            asset.originalFileNames?.some((path) => path.endsWith(`/hero/${name}`)),
+            asset.originalFileNames?.some((path) => path.endsWith(`/optimized/${name}`)),
           )
           if (!file) throw new Error(`preload-hero: у збірці немає файлу ${name}`)
           return `./${file.fileName}`

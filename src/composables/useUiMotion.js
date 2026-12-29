@@ -12,7 +12,8 @@ const REVEAL_SHIFT = { desktop: 24, mobile: 14 }
 // інакше останній блок міг би не з'явитися
 const REVEAL_MARGIN = 40
 // Картки анімуються через <li>: на самих картках працює hover
-const REVEAL_SELECTOR = '.section-heading, .categories > li, .slides > li, .grid > li, .faq'
+const REVEAL_SELECTOR =
+  '.section-heading, .categories > li, .slides > li, .grid > li, .about__pickup, .brands > li, .benefits > li, .faq'
 
 // ── FAQ ──
 // Відкриття й закриття, мс (та сама тривалість у ui-motion.css)

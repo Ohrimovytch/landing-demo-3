@@ -9,9 +9,7 @@ import { featuredProducts } from '../data/products.js'
 const total = featuredProducts.length
 const {
   active,
-  hasAutoplay,
   isMobile,
-  isPaused,
   isPlaying,
   motionVars,
   getSlot,
@@ -78,12 +76,6 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
                 :buy-hidden="isMobile || index !== active"
               />
             </div>
-            <span
-              v-if="hasAutoplay"
-              class="slide__progress"
-            >
-              <span class="slide__progress-bar" />
-            </span>
           </div>
         </div>
       </li>
@@ -115,21 +107,6 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
         @click="move(1)"
       >
         <ArrowIcon />
-      </button>
-      <button
-        v-if="hasAutoplay"
-        class="arrow autoplay"
-        type="button"
-        :aria-label="isPaused ? labels.play : labels.pause"
-        @click="isPaused = !isPaused"
-      >
-        <svg
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path :d="isPaused ? 'M6 3.5v13l11-6.5z' : 'M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z'" />
-        </svg>
       </button>
     </div>
     <p
@@ -193,73 +170,52 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
 }
 
 .controls {
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 30px;
+  gap: 38px;
   margin-top: 24px;
 }
 
 .arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  flex: none;
+  width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
   background: none;
+  color: var(--color-gold);
   cursor: pointer;
 }
 
+/* Поле стрілки — вся кнопка разом із рамкою */
 .arrow svg {
-  width: 12px;
-  height: 12px;
-}
-
-.arrow--previous {
   width: 36px;
-  color: var(--color-muted);
+  max-width: none;
+  margin: -1px;
 }
 
 .arrow--previous svg {
   transform: scaleX(-1);
 }
 
-.arrow--next {
-  width: 51px;
-  color: var(--color-yellow-soft);
-}
-
-.controls .autoplay {
-  position: absolute;
-  right: 0;
-  width: 36px;
-  color: var(--color-muted);
-}
-
-.arrow:hover {
-  border-color: var(--color-yellow-soft);
-  background: var(--color-yellow-soft);
-  color: var(--color-text-dark);
-}
-
+.arrow:hover,
 .arrow:active {
-  border-color: var(--color-yellow-active);
-  background: var(--color-yellow-active);
+  background: var(--color-gold);
+  color: var(--color-card);
 }
 
 .dots {
   display: flex;
 }
 
-/* Видима крапка 12px, зона натискання 24px */
+/* Видима крапка 12px, зона натискання 20x36px */
 .dot {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 36px;
   padding: 0;
   border: 0;
   background: none;
@@ -269,19 +225,14 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
 .dot::before {
   width: 12px;
   height: 12px;
-  border: 1px solid var(--color-muted);
+  border: 1px solid var(--color-gold);
   border-radius: 50%;
   content: '';
 }
 
 .dot:hover::before,
 .dot[aria-current]::before {
-  border-color: var(--color-yellow-soft);
-}
-
-.dot:active::before,
-.dot[aria-current]::before {
-  background: var(--color-yellow-soft);
+  background: var(--color-gold);
 }
 
 /*
@@ -328,6 +279,22 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
   }
 
   /*
+   * Під час руху кожна картка — окремий шар, а зміна її ширини не змушує браузер
+   * перераховувати вміст і решту сторінки. Клас додає useFeaturedCarousel.js
+   */
+  .slides--moving .slides__item {
+    will-change: translate, width;
+  }
+
+  .slides--moving .slide {
+    will-change: opacity;
+  }
+
+  .slides--moving .slide__view {
+    contain: layout paint style;
+  }
+
+  /*
    * Ширина кожного вигляду стала, картка лише відкриває його через overflow:
    * текст не переноситься й не стрибає під час руху
    */
@@ -335,7 +302,7 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
     display: block;
     grid-area: 1 / 1;
     width: calc(var(--narrow) - 2px);
-    transition: opacity 0.35s ease-out var(--content-hide);
+    transition: opacity 0.45s ease-out var(--content-hide);
   }
 
   .slide__view--wide {
@@ -362,10 +329,6 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
     --order: 1;
   }
 
-  .slide__view--wide :deep(.card__buy) {
-    --order: 2;
-  }
-
   .slides .slide__view--wide :deep(:is(.card__discount, .card__name, .card__prices, .card__buy)) {
     --delay: calc(var(--text-delay) + (var(--order, 0) + var(--first, 0)) * var(--text-stagger));
 
@@ -376,6 +339,8 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
   }
 
   .slides .slide__view--wide :deep(.card__buy) {
+    --delay: var(--buy-delay);
+
     transition:
       opacity var(--buy-duration) var(--easing) var(--delay),
       translate var(--buy-duration) var(--easing) var(--delay),
@@ -405,30 +370,6 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
       opacity var(--buy-hide) var(--easing),
       translate var(--buy-hide) var(--easing);
   }
-
-  /* Час до наступного перемикання, колір активної крапки з макета */
-  .slide__progress {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 3px;
-    background: rgb(1 6 18 / 0.1);
-    opacity: 0;
-    transition: opacity var(--content-hide) ease-out;
-  }
-
-  .slides__item[aria-current] .slide__progress {
-    opacity: 1;
-  }
-
-  .slide__progress-bar {
-    display: block;
-    height: 100%;
-    background: var(--color-yellow-soft);
-    transform: scaleX(0);
-    transform-origin: left;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -445,27 +386,7 @@ const position = computed(() => `${labels.offer} ${active.value + 1} ${labels.of
   }
 
   .controls {
-    gap: 58px;
     margin-top: 48px;
-  }
-
-  .arrow {
-    height: 54px;
-    border-width: 1.5px;
-  }
-
-  .arrow svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .arrow--previous,
-  .controls .autoplay {
-    width: 54px;
-  }
-
-  .arrow--next {
-    width: 76px;
   }
 }
 </style>

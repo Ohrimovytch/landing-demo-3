@@ -1,4 +1,5 @@
 <script setup>
+import BuyIcon from './BuyIcon.vue'
 import ProductCard from './ProductCard.vue'
 import { headings, labels } from '../data/content.js'
 import { allPromotionsUrl } from '../data/links.js'
@@ -27,6 +28,7 @@ import { recommendedProducts } from '../data/products.js'
       target="_blank"
       rel="noopener noreferrer"
     >
+      <BuyIcon />
       {{ labels.allPromotions }}
       <span class="visually-hidden">{{ labels.newTab }}</span>
     </a>
@@ -45,25 +47,26 @@ import { recommendedProducts } from '../data/products.js'
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   height: 48px;
   margin: 24px auto 0;
   padding-inline: 24px;
-  border: 1px solid var(--color-yellow);
-  border-radius: var(--radius-pill);
-  color: var(--color-yellow);
+  border: 1px solid var(--color-blue);
+  border-radius: 8px;
+  color: var(--color-blue);
   font-weight: 600;
   text-decoration: none;
 }
 
 .all-promotions:hover {
-  border-color: var(--color-yellow-hover);
-  background: var(--color-yellow-hover);
-  color: var(--color-text-dark);
+  background: var(--color-blue);
+  color: var(--color-text);
 }
 
 .all-promotions:active {
-  border-color: var(--color-yellow-active);
-  background: var(--color-yellow-active);
+  border-color: var(--color-blue-hover);
+  background: var(--color-blue-hover);
+  color: var(--color-text);
 }
 
 @media (min-width: 768px) {

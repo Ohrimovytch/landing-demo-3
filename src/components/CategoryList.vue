@@ -1,4 +1,5 @@
 <script setup>
+import ArrowIcon from './ArrowIcon.vue'
 import { categories } from '../data/categories.js'
 import { headings, labels } from '../data/content.js'
 </script>
@@ -19,13 +20,22 @@ import { headings, labels } from '../data/content.js'
           <span class="category__name">{{ category.name }}</span>
           <span class="visually-hidden">{{ labels.newTab }}</span>
           <img
-            class="category__image"
+            v-if="category.image"
+            class="category__media"
             :src="category.image"
             :alt="category.alt"
             width="238"
             height="249"
             loading="lazy"
           >
+          <span
+            v-else
+            class="category__media category__media--arrow"
+          >
+            <span class="category__arrow">
+              <ArrowIcon />
+            </span>
+          </span>
         </a>
       </li>
     </ul>
@@ -42,78 +52,144 @@ import { headings, labels } from '../data/content.js'
 .category {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  height: 64px;
-  padding: 8px 10px 8px 14px;
-  border: 1px solid var(--color-pill-border);
-  border-radius: 115px;
-
-  /* Градієнт окремо від кольору: він не інтерполюється, плавно змінюється лише колір */
-  background-color: var(--pill-bg);
-  background-image: radial-gradient(
-    66.32% 101.15% at 76.58% 54.25%,
-    rgb(28 10 12 / 0.45) 0%,
-    rgb(65 39 42 / 0) 100%
-  );
-  font-family: var(--font-display);
-  font-size: clamp(0.75rem, 3.6vw, 0.875rem);
-  font-weight: 700;
+  gap: 8px;
+  height: 100%;
+  padding: 23px 7px;
+  border: 1px solid var(--color-category-border);
+  border-radius: 10.5px;
+  background: var(--color-category);
+  box-shadow:
+    0 3px 7px 5px rgb(4 5 12 / 0.22),
+    inset 0 7px 9px rgb(255 224 210 / 0.03);
   text-decoration: none;
-  transition: background-color 0.25s ease;
+  transition: border-color 0.25s ease;
+}
+
+/* Градієнт не інтерполюється, тому він проявляється через opacity */
+.category::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--hover-glow);
+  opacity: 0;
+  content: '';
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.category__name {
+  position: relative;
+  min-height: 40px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.category__media {
+  position: relative;
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  aspect-ratio: 220 / 231;
+  object-fit: cover;
+}
+
+.category__media--arrow {
+  display: grid;
+  place-items: center;
+}
+
+.category__arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  color: var(--color-gold);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Рамка всередині кнопки, а поле стрілки — вся кнопка */
+.category__arrow svg {
+  width: calc(100% + 2px);
+  max-width: none;
+  margin: -1px;
 }
 
 @media (hover: hover) {
   .category:hover {
-    background-color: var(--pill-bg-hover);
+    border-color: var(--color-border-hover);
+  }
+
+  .category:hover::before {
+    opacity: 1;
+  }
+
+  .category:hover .category__arrow {
+    background: var(--color-gold);
+    color: var(--color-faq);
   }
 }
 
 .category:active {
-  border-color: var(--color-yellow-soft);
-}
-
-.category__image {
-  flex: none;
-  width: auto;
-  height: 100%;
-}
-
-/* Щоб «Akumulatory» не впиралося в зображення */
-@media (max-width: 389.98px) {
-  .category {
-    padding: 8px 8px 8px 12px;
-  }
+  border-color: var(--color-gold);
 }
 
 @media (min-width: 768px) {
   .categories {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
 
   .category {
-    gap: 8px;
-    height: 92px;
-    padding: 10px 24px;
-    font-size: 1rem;
+    gap: 10px;
+    padding: 38px 17px 36px;
+    border-radius: 16px;
+    box-shadow:
+      0 4px 11.2px 8px rgb(4 5 12 / 0.22),
+      inset 0 11px 13.1px rgb(255 224 210 / 0.03);
+  }
+
+  .category__name {
+    min-height: 48px;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .category__media {
+    max-width: 220px;
+  }
+
+  .category__arrow {
+    width: 64px;
+    height: 64px;
+    border-width: 1.78px;
+  }
+
+  .category__arrow svg {
+    width: calc(100% + 3.56px);
+    margin: -1.78px;
   }
 }
 
-@media (min-width: 1440px) {
+/* Шість карток у ряд */
+@media (min-width: 1280px) {
   .categories {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-
-  .category {
-    padding: 12px 20px 12px 24px;
-  }
 }
 
-/* Шість кнопок у ряд, доки контейнер не досяг повної ширини */
-@media (min-width: 1440px) and (max-width: 1535.98px) {
+@media (min-width: 1280px) and (max-width: 1535.98px) {
   .category {
-    padding: 12px 16px 12px 20px;
+    padding-inline: 7px;
+  }
+
+  .category__media {
+    max-width: calc(100% - 20px);
   }
 }
 </style>

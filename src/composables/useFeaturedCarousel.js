@@ -1,39 +1,39 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 // ── Налаштування каруселі (час у мс) ──
-// Скільки картка лишається активною; за цей час заповнюється смужка внизу картки
+// Скільки картка лишається активною
 const AUTOPLAY_INTERVAL = 4500
 
-// Ширина: розкриття повільніше за закриття. EASING — точки cubic-bezier
-const EASING = [0.22, 1, 0.36, 1]
-const OPEN_DURATION = 850
-const CLOSE_DURATION = 550
+// Ширина й рух: одна картка росте рівно тоді, коли інша звужується, тож сусідні
+// їдуть рівномірно. EASING — точки cubic-bezier
+const EASING = [0.22, 0.61, 0.36, 1]
+const MOVE_DURATION = 900
 
 // Картка, що заїжджає в стрічку або виїжджає з неї, проявляється чи зникає
-const FADE_DURATION = 500
+const FADE_DURATION = 600
 
 // Вміст, що ховається, зникає за цей час
-const CONTENT_HIDE = 200
+const CONTENT_HIDE = 280
 
 // Фото в широкій картці: початковий масштаб і час, за який він стає 1
 const PHOTO_SCALE = 1.08
-const PHOTO_DURATION = 900
+const PHOTO_DURATION = 1200
 
 // Текст і кнопка широкої картки: пауза від початку розкриття, крок між
 // елементами, тривалість появи й зсув знизу, px
-const TEXT_DELAY = 200
-const TEXT_STAGGER = 60
-const TEXT_DURATION = 500
+const TEXT_DELAY = 280
+const TEXT_STAGGER = 80
+const TEXT_DURATION = 600
 const TEXT_SHIFT = 12
 
-// Кнопка «Kup» з'являється останньою в тій самій черзі (через ~0,3 с),
-// а зникає одразу й швидше
-const BUY_DURATION = 450
-const BUY_HIDE = 200
-const BUY_SHIFT = 8
+// Кнопка «Купити» з'являється, коли картка вже майже доросла, а зникає одразу й швидше
+const BUY_DELAY = 750
+const BUY_DURATION = 550
+const BUY_HIDE = 280
+const BUY_SHIFT = 12
 
 // Картка, що зникає ліворуч і одразу повертається праворуч: час на зникнення
-const WRAP_HIDE = 250
+const WRAP_HIDE = 350
 // Крок, з яким розраховуються кадри руху
 const FRAME = 16
 
@@ -47,6 +47,7 @@ const motionVars = {
   '--text-stagger': `${TEXT_STAGGER}ms`,
   '--text-duration': `${TEXT_DURATION}ms`,
   '--text-shift': `${TEXT_SHIFT}px`,
+  '--buy-delay': `${BUY_DELAY}ms`,
   '--buy-duration': `${BUY_DURATION}ms`,
   '--buy-hide': `${BUY_HIDE}ms`,
   '--buy-shift': `${BUY_SHIFT}px`,
@@ -90,7 +91,6 @@ function useMediaQuery(query) {
  */
 export function useFeaturedCarousel({ total, sectionRef, listRef }) {
   const active = ref(0)
-  const isPaused = ref(false)
   const isHovered = ref(false)
   const isFocused = ref(false)
   const isVisible = ref(false)
@@ -102,15 +102,15 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
     () =>
       hasAutoplay.value &&
       isVisible.value &&
-      !isPaused.value &&
       !isHovered.value &&
       !isFocused.value,
   )
 
   let animations = []
   let observer = null
-  let progress = null
+  let timer = null
   let isUserScroll = false
+  let scrollFrame = 0
 
   const getItems = () => [...listRef.value.children]
   const getSlot = (index) => (index - active.value + total) % total
@@ -127,6 +127,7 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
   function stopAnimations() {
     animations.forEach((animation) => animation.cancel())
     animations = []
+    listRef.value?.classList.remove('slides--moving')
   }
 
   // Стрічка їде від поточного вигляду (навіть посеред руху) до нового. Місця карток
@@ -139,14 +140,12 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
     // Назад нова активна картка заїжджає з-за лівого краю
     const startX = !isForward && start.opacity === 0 ? -(start.width + gap) : start.x
 
-    const widthAt = (index, time) => {
-      const duration = to[index].width > from[index].width ? OPEN_DURATION : CLOSE_DURATION
-      return mix(from[index].width, to[index].width, ease(time / duration))
-    }
+    const widthAt = (index, time) =>
+      mix(from[index].width, to[index].width, ease(time / MOVE_DURATION))
 
     // Де картка стоїть, якщо вона праворуч від активної та якщо ліворуч
     function layoutAt(time) {
-      const activeX = mix(startX, 0, ease(time / OPEN_DURATION))
+      const activeX = mix(startX, 0, ease(time / MOVE_DURATION))
       const right = []
       const left = []
       right[active.value] = activeX
@@ -165,11 +164,13 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
       return { left, right }
     }
 
-    const times = Array.from({ length: Math.ceil(OPEN_DURATION / FRAME) + 1 }, (_, frame) =>
-      Math.min(frame * FRAME, OPEN_DURATION),
+    const times = Array.from({ length: Math.ceil(MOVE_DURATION / FRAME) + 1 }, (_, frame) =>
+      Math.min(frame * FRAME, MOVE_DURATION),
     )
     const layouts = times.map(layoutAt)
 
+    // Окремі шари карток потрібні лише на час руху
+    listRef.value.classList.add('slides--moving')
     animations = items.flatMap((item, index) => {
       const wasVisible = from[index].opacity > 0
       // Усе, що лівіше від нової активної картки, зникає ліворуч
@@ -183,11 +184,11 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
         const isLeft = isLeaving && !(isWrapped && time >= WRAP_HIDE)
         const correction =
           isLeft === isLeaving && index !== active.value
-            ? shift * (1 - ease(time / OPEN_DURATION))
+            ? shift * (1 - ease(time / MOVE_DURATION))
             : 0
         const x = layouts[frame][isLeft ? 'left' : 'right'][index] + correction
         return {
-          offset: time / OPEN_DURATION,
+          offset: time / MOVE_DURATION,
           translate: `${x}px`,
           width: `${widthAt(index, time)}px`,
         }
@@ -202,22 +203,50 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
           ]
         : [{ opacity: from[index].opacity }, { opacity }]
       return [
-        item.animate(frames, { duration: OPEN_DURATION }),
+        item.animate(frames, { duration: MOVE_DURATION }),
         item.firstElementChild.animate(fade, {
           duration: isWrapped ? WRAP_HIDE + FADE_DURATION : FADE_DURATION,
           easing: isWrapped ? 'linear' : 'ease-out',
         }),
       ]
     })
+    const current = animations
+    Promise.allSettled(current.map((animation) => animation.finished)).then(() => {
+      if (animations === current) stopAnimations()
+    })
   }
 
+  function stopScroll() {
+    cancelAnimationFrame(scrollFrame)
+    scrollFrame = 0
+    if (listRef.value) listRef.value.style.scrollSnapType = ''
+  }
+
+  // Мобільна стрічка їде з тими самими тривалістю й кривою, що й картки на десктопі
   function scrollToActive() {
+    const list = listRef.value
     const items = getItems()
+    const from = list.scrollLeft
+    const to = Math.min(
+      items[active.value].offsetLeft - items[0].offsetLeft,
+      list.scrollWidth - list.clientWidth,
+    )
     isUserScroll = false
-    listRef.value.scrollTo({
-      left: items[active.value].offsetLeft - items[0].offsetLeft,
-      behavior: isReduced.value ? 'auto' : 'smooth',
-    })
+    stopScroll()
+    if (isReduced.value) {
+      list.scrollLeft = to
+      return
+    }
+    // Прилипання до карток заважало б руху
+    list.style.scrollSnapType = 'none'
+    const start = performance.now()
+    const step = (time) => {
+      const progress = (time - start) / MOVE_DURATION
+      list.scrollLeft = mix(from, to, ease(progress))
+      if (progress < 1) scrollFrame = requestAnimationFrame(step)
+      else stopScroll()
+    }
+    scrollFrame = requestAnimationFrame(step)
   }
 
   async function goTo(index) {
@@ -242,7 +271,7 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
     goTo(index)
   }
 
-  // Лише фокус клавіатурою: інакше картка поїхала б з-під курсора під час кліку на «Kup»
+  // Лише фокус клавіатурою: інакше картка поїхала б з-під курсора під час кліку на «Купити»
   async function onCardFocus(event, index) {
     if (isMobile.value || index === active.value || !event.target.matches(':focus-visible')) return
     const item = event.currentTarget
@@ -263,6 +292,7 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
 
   function onUserScroll() {
     isUserScroll = true
+    if (scrollFrame) stopScroll()
   }
 
   function onPointerEnter(event) {
@@ -282,33 +312,32 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
     if (!sectionRef.value?.contains(event.relatedTarget)) isFocused.value = false
   }
 
-  // Смужка водночас є годинником: щойно заповниться, вмикається наступна картка
-  function startProgress() {
-    progress?.pause()
-    progress = null
+  // Годинник — анімація без кадрів: на відміну від setTimeout, її можна поставити
+  // на паузу й продовжити з того самого місця
+  function startTimer() {
+    timer?.cancel()
+    timer = null
     if (!hasAutoplay.value) return
 
-    const bar = getItems()[active.value].querySelector('.slide__progress-bar')
-    bar.getAnimations().forEach((animation) => animation.cancel())
-    progress = bar.animate(
-      { transform: ['scaleX(0)', 'scaleX(1)'] },
-      { duration: AUTOPLAY_INTERVAL, fill: 'forwards' },
-    )
-    progress.onfinish = () => move(1)
-    updateProgress()
+    timer = listRef.value.animate([], { duration: AUTOPLAY_INTERVAL })
+    timer.onfinish = () => move(1)
+    updateTimer()
   }
 
-  function updateProgress() {
-    if (isPlaying.value) progress?.play()
-    else progress?.pause()
+  function updateTimer() {
+    if (isPlaying.value) timer?.play()
+    else timer?.pause()
   }
 
-  watch([active, hasAutoplay], startProgress, { flush: 'post' })
-  watch(isPlaying, updateProgress, { flush: 'post' })
-  watch([isMobile, isReduced], stopAnimations)
+  watch([active, hasAutoplay], startTimer, { flush: 'post' })
+  watch(isPlaying, updateTimer, { flush: 'post' })
+  watch([isMobile, isReduced], () => {
+    stopAnimations()
+    stopScroll()
+  })
 
   onMounted(() => {
-    startProgress()
+    startTimer()
     observer = new IntersectionObserver(([entry]) => {
       isVisible.value = entry.isIntersecting
     })
@@ -316,16 +345,15 @@ export function useFeaturedCarousel({ total, sectionRef, listRef }) {
   })
 
   onBeforeUnmount(() => {
-    progress?.cancel()
+    timer?.cancel()
     observer?.disconnect()
     stopAnimations()
+    stopScroll()
   })
 
   return {
     active,
-    hasAutoplay,
     isMobile,
-    isPaused,
     isPlaying,
     motionVars,
     getSlot,

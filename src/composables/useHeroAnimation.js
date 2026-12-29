@@ -3,11 +3,11 @@ import '../styles/hero-animation.css'
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
-// Зсув знизу, px; тривалість і крок між рядками, мс
-const TEXT = { y: 24, duration: 700, stagger: 120, easing: 'cubic-bezier(0.333, 1, 0.667, 1)' }
+// Зсув знизу, px; тривалість появи й затримка підпису після заголовка, мс
+const TEXT = { y: 24, duration: 800, stagger: 350, easing: 'cubic-bezier(0.333, 1, 0.667, 1)' }
 
 /**
- * Поява тексту банера. Щоб вимкнути, приберіть виклик у PageHero.vue:
+ * Поява заголовка й підпису банера. Щоб вимкнути, приберіть виклик у PageHero.vue:
  * розмітка без нього має фінальний вигляд.
  */
 export function useHeroAnimation(heroRef) {

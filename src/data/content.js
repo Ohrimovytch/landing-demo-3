@@ -1,67 +1,81 @@
 export const hero = {
-  eyebrow: 'Noworoczna wyprzedaż',
-  titleLines: ['Podaruj', 'radość sobie', 'i bliskim'],
-  saleAlt: 'Do -20%',
-  imageAlt: 'Drukarka 3D, monitor gamingowy, falownik i filamenty w świątecznej scenerii',
+  titleAlt: 'До -20–27%. Новорічні знижки',
+  // Перенос рядка, як у макеті
+  subtitle: 'На техніку з твого\nсписку бажань',
+  imageAlt: 'Інвертор, 3Д принтер, навушники й мікрофон на снігу під новорічним салютом',
+}
+
+// Біжуча стрічка під банером: елементи йдуть по колу, зірочка стоїть між знижкою і текстом
+export const ticker = {
+  label: 'Новорічний цінопад: знижки -20% і -27%',
+  items: [
+    { discount: '- 20%', text: 'новорічний цінопад' },
+    { discount: '- 27%', text: 'новорічний цінопад' },
+  ],
 }
 
 export const headings = {
-  categories: 'Kategorie',
-  featured: 'Wybrane oferty',
-  recommended: 'Polecamy w kategoriach',
-  about: 'O sklepie',
-  benefits: 'Zalety zakupów',
-  faq: 'FAQ',
+  categories: 'Категорії',
+  featured: 'Найкраще в категоріях',
+  recommended: 'Обрані пропозиції',
+  about: 'Про магазин',
+  benefits: 'Переваги',
+  faq: 'Поширені запитання',
 }
 
 export const labels = {
-  buy: 'Kup',
-  oldPrice: 'Cena przed obniżką:',
-  price: 'Cena promocyjna:',
-  allPromotions: 'Wszystkie promocje',
-  newTab: '(otwiera się w nowej karcie)',
-  previous: 'Poprzednia oferta',
-  next: 'Następna oferta',
-  pause: 'Wstrzymaj automatyczne przewijanie',
-  play: 'Włącz automatyczne przewijanie',
-  offer: 'Oferta',
-  of: 'z',
+  buy: 'Купити',
+  oldPrice: 'Ціна до знижки:',
+  price: 'Акційна ціна:',
+  allPromotions: 'Більше товарів',
+  newTab: '(відкриється в новій вкладці)',
+  previous: 'Попередня пропозиція',
+  next: 'Наступна пропозиція',
+  offer: 'Пропозиція',
+  brands: 'Бренди',
+  of: 'з',
 }
 
 export const about =
-  'Movecenter to sklep z nowoczesnym sprzętem w Warszawie, oferujący szeroki asortyment produktów – od sprzętu komputerowego i urządzeń do druku 3D po falowniki oraz magazyny energii'
+  'Техніка ARTLINE та провідних світових брендів за акційними цінами. Комп’ютери, ноутбуки, монітори, комплектуючі, периферія та рішення для автономного живлення – для тих, хто обирає технології без компромісів'
+
+// Переноси рядків, як у макеті
+export const pickup =
+  'Забирайте замовлення самостійно\nу магазині в Києві за адресою вул. Кирилівська, 104-А\nабо замовляйте доставку по місту та всій Україні'
+
+export const brands = ['Asus', 'Creality', 'Deye', 'Bluetti', 'Gigabyte', 'BambuLab', 'MSI', 'Lenovo']
 
 export const benefits = [
-  { id: 'warranty', value: '38', unit: 'miesięcy', text: 'Gwarancji na komputery ARTLINE' },
-  { id: 'delivery', value: '1–2', unit: 'dni robocze', text: 'Na wysyłkę zamówień na terenie Polski' },
-  { id: 'returns', value: '30', unit: 'dni', text: 'Na zwrot produktów zakupionych w sklepie' },
-  { id: 'invoices', value: 'VAT UE', unit: 'Faktury', text: 'Dla firm z Polski i innych krajów Unii Europejskiej' },
+  { id: 'leader', value: '№1', text: 'найбільший виробник\nПК в Україні' },
+  { id: 'experience', value: '11+ років', text: 'досвід у створенні персональних комп’ютерних рішень' },
+  { id: 'support', value: '24/7', text: 'консультація та вирішення\nтехнічних питань у будь-який час' },
+  { id: 'warranty', value: '38 місяців', text: 'гарантія та сервісна\nпідтримка на ПК після покупки' },
 ]
 
 // {shop} у відповіді замінюється посиланням на магазин
 export const faq = [
   {
     id: 'products',
-    question: 'Jakie produkty są objęte promocją?',
+    question: 'Які товари беруть участь в акції?',
     answer:
-      'W promocji biorą udział produkty oznaczone ceną specjalną na stronie {shop}. Na tej stronie zebraliśmy aktualne kategorie oraz najkorzystniejsze oferty.',
+      'В акції беруть участь товари, позначені спеціальною ціною на {shop}. На цій сторінці ми зібрали актуальні категорії та найвигідніші пропозиції',
   },
   {
     id: 'how-to-buy',
-    question: 'Jak kupić produkt w promocyjnej cenie?',
+    question: 'Як придбати товар зі знижкою?',
     answer:
-      'Wybierz produkt i kliknij „Kup”. Przejdziesz na stronę produktu, gdzie złożysz zamówienie w standardowy sposób. Rabat jest już uwzględniony w cenie – dodatkowe kody promocyjne nie są potrzebne.',
+      'Оберіть потрібний товар та натисніть «Купити». Ви перейдете на сторінку товару, де зможете оформити замовлення у звичному форматі. Знижка вже врахована у вартості – додаткові промокоди не потрібні',
   },
   {
     id: 'all-offers',
-    question: 'Gdzie znajdę wszystkie oferty promocyjne?',
+    question: 'Де переглянути всі акційні пропозиції?',
     answer:
-      'Przejdź do wybranej kategorii: aktualne produkty promocyjne znajdziesz wśród pierwszych ofert. Pełny asortyment jest dostępny na {shop}.',
+      'Перейдіть до потрібної категорії: актуальні акційні товари будуть доступні серед перших пропозицій. Повний асортимент представлений на {shop}',
   },
   {
     id: 'duration',
-    question: 'Jak długo obowiązuje cena promocyjna?',
+    question: 'Скільки діє акційна ціна?',
     answer:
-      'Cena promocyjna obowiązuje w czasie trwania oferty lub do wyczerpania zapasów. Aktualna cena jest zawsze podana na stronie produktu.',
+      'Акційна ціна діє в межах терміну пропозиції або до завершення товару в наявності. Актуальна вартість завжди вказана на сторінці товару',
   },
 ]

@@ -82,9 +82,9 @@ const items = faq.map((item) => {
 }
 
 .faq__title {
-  font-family: var(--font-display);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1.219;
 }
 
 .faq__icon {
@@ -92,9 +92,9 @@ const items = faq.map((item) => {
   flex: none;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--color-yellow-soft);
+  border: 1px solid var(--color-gold);
   border-radius: 50%;
-  color: var(--color-yellow-soft);
+  color: var(--color-gold);
 }
 
 .faq__icon::before,
@@ -116,12 +116,12 @@ const items = faq.map((item) => {
 
 .faq__question:hover .faq__icon,
 .faq__item[open] .faq__icon {
-  background: var(--color-yellow-soft);
+  background: var(--color-gold);
   color: var(--color-text-dark);
 }
 
 .faq__question:active .faq__icon {
-  background: var(--color-yellow-active);
+  background: var(--color-gold-hover);
 }
 
 .faq__item[open] .faq__icon::after {
@@ -131,6 +131,8 @@ const items = faq.map((item) => {
 .faq__answer {
   position: relative;
   max-width: 948px;
+  /* Між питанням і відповіддю 8px, як у макеті */
+  margin-top: -16px;
   padding: 0 16px 24px;
   color: var(--color-text-answer);
   font-size: 0.875rem;
@@ -141,7 +143,7 @@ const items = faq.map((item) => {
 }
 
 .faq__answer a:active {
-  color: var(--color-sale);
+  color: var(--color-blue);
 }
 
 .faq__answer a:focus-visible {

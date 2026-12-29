@@ -10,10 +10,8 @@ import { benefits, headings } from '../data/content.js'
         :key="benefit.id"
         class="benefit"
       >
-        <p class="benefit__metric">
-          <span class="benefit__value">{{ benefit.value }}</span>
-          {{ ' ' }}
-          <span class="benefit__unit">{{ benefit.unit }}</span>
+        <p class="benefit__value">
+          {{ benefit.value }}
         </p>
         <p class="benefit__text">
           {{ benefit.text }}
@@ -26,80 +24,58 @@ import { benefits, headings } from '../data/content.js'
 <style scoped>
 .benefits {
   display: grid;
-  gap: var(--grid-gap);
+  gap: 8px;
 }
 
 .benefit {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 48px;
-  min-height: 165px;
-  padding: 32px 16px;
+  gap: 24px;
+  min-height: 177px;
+  padding: 24px;
   border-radius: var(--radius-panel);
-  background: var(--color-panel);
-}
-
-.benefit__metric {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.8;
+  background: var(--color-gold);
+  color: var(--color-card);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .benefit__value {
-  font-size: 2.75rem;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.219;
   white-space: nowrap;
 }
 
-.benefit__unit {
-  font-size: 0.875rem;
-  text-transform: uppercase;
+/* Переноси рядків, як у макеті */
+.benefit__text {
+  line-height: 1.3;
+  white-space: pre-line;
 }
 
-.benefit__text {
-  max-width: 24em;
-  font-family: var(--font-accent);
-  font-size: 0.875rem;
-  font-weight: 500;
+@media (hover: hover) {
+  .benefit:hover {
+    background: var(--color-gold-hover);
+    box-shadow: inset 0 0 0 1px rgb(119 65 16 / 0.45);
+  }
 }
 
 @media (min-width: 768px) {
   .benefits {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 
   .benefit {
-    min-height: 220px;
-    padding: 40px;
-  }
-
-  .benefit__value {
-    font-size: 3.75rem;
-  }
-
-  .benefit__unit {
-    font-size: 1.125rem;
-  }
-
-  .benefit__text {
-    max-width: 16em;
-    font-size: 1rem;
+    min-height: 246px;
   }
 }
 
-/* Картки ще вузькі: з повним розміром «VAT UE FAKTURY» заходить у відступ */
-@media (min-width: 768px) and (max-width: 823.98px) {
-  .benefit__value {
-    font-size: 3.125rem;
-  }
-}
-
-@media (min-width: 1440px) {
+@media (min-width: 1280px) {
   .benefits {
-    grid-template-columns: 342fr 464fr 342fr 464fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 </style>

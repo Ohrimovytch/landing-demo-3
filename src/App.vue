@@ -1,6 +1,8 @@
 <script setup>
 import PageHero from './components/PageHero.vue'
+import PageTicker from './components/PageTicker.vue'
 import PageBackground from './components/PageBackground.vue'
+import CursorLight from './components/CursorLight.vue'
 import CategoryList from './components/CategoryList.vue'
 import FeaturedSlider from './components/FeaturedSlider.vue'
 import ProductGrid from './components/ProductGrid.vue'
@@ -15,6 +17,7 @@ useUiMotion()
 <template>
   <main>
     <PageHero />
+    <PageTicker />
     <div class="content">
       <PageBackground />
       <div class="container content__sections">
@@ -26,6 +29,7 @@ useUiMotion()
         <FaqList />
       </div>
     </div>
+    <CursorLight />
   </main>
 </template>
 
@@ -34,8 +38,10 @@ useUiMotion()
   position: relative;
 }
 
+/* Над світлом курсора */
 .content__sections {
   position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--section-gap);

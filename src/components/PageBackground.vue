@@ -3,6 +3,7 @@ import bg375 from '../../assets/optimized/BG_375.webp'
 import bg1920 from '../../assets/optimized/BG_1920.webp'
 import bg2560 from '../../assets/optimized/BG_2560.webp'
 import bg4840 from '../../assets/optimized/BG_4840.webp'
+import PageFireworks from './PageFireworks.vue'
 import { useWideImage } from '../composables/useWideImage.js'
 
 const { pageLoaded, wideMedia } = useWideImage()
@@ -30,6 +31,7 @@ const { pageLoaded, wideMedia } = useWideImage()
       loading="lazy"
     >
   </picture>
+  <PageFireworks />
 </template>
 
 <style scoped>

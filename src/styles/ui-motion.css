@@ -17,17 +17,12 @@ html.ui-motion :is(.card__buy, .all-promotions, .arrow, .dot) {
 html.ui-motion :is(.card__buy, .all-promotions, .arrow, .dot, .faq__item)::after {
   position: absolute;
   inset: -7px;
-  border: 3px solid var(--color-yellow);
+  border: 3px solid var(--color-gold);
   border-radius: inherit;
   opacity: 0;
   content: '';
   pointer-events: none;
   transition: opacity 0.25s ease-out;
-}
-
-/* Кнопка на світлій картці */
-html.ui-motion .card__buy::after {
-  border-color: var(--color-text-dark);
 }
 
 /* Прозорий outline лишається для режиму високого контрасту Windows */
@@ -86,7 +81,7 @@ html.ui-motion .faq__item.ui-faq-open .faq__icon {
 
 html.ui-motion .faq__item[open]:not(.ui-faq-open) .faq__question:not(:hover) .faq__icon {
   background: none;
-  color: var(--color-yellow-soft);
+  color: var(--color-gold);
 }
 
 /* Вертикальна риска плюса стискається, і плюс стає мінусом */
@@ -105,21 +100,14 @@ html.ui-motion .faq__item.ui-faq-moving {
 }
 
 /*
- * ── Hover картки з макета: помаранчева рамка й теплий відтінок знизу праворуч ──
- * Градієнт не інтерполюється, тому він тут — незмінна маска, а плавно
- * змінюється лише background-color під нею. Позиція, розмір і тінь не змінюються.
+ * ── Hover картки, як у категорій: синя рамка й м'яке світіння ──
+ * Градієнт не інтерполюється, тому він проявляється через opacity.
+ * Позиція й розмір не змінюються.
  */
 @media (hover: hover) {
   html.ui-motion li > :is(.card, .slide) {
-    --hover-mask: linear-gradient(152.7deg, transparent 62.3%, #000 182.6%);
-
     isolation: isolate;
     transition: border-color 0.25s ease;
-  }
-
-  /* Широка картка каруселі */
-  html.ui-motion li[aria-current] > .slide {
-    --hover-mask: linear-gradient(146.3deg, transparent 54.7%, #000 127.9%);
   }
 
   html.ui-motion li > :is(.card, .slide)::before {
@@ -127,18 +115,19 @@ html.ui-motion .faq__item.ui-faq-moving {
     inset: 0;
     z-index: -1;
     border-radius: calc(var(--radius-card) - 1px);
+    background: var(--hover-glow);
+    opacity: 0;
     content: '';
     pointer-events: none;
-    mask-image: var(--hover-mask);
-    transition: background-color 0.25s ease;
+    transition: opacity 0.25s ease;
   }
 
   html.ui-motion li > :is(.card, .slide):hover {
-    border-color: var(--color-card-border-hover);
+    border-color: var(--color-border-hover);
   }
 
   html.ui-motion li > :is(.card, .slide):hover::before {
-    background-color: var(--color-card-hover);
+    opacity: 1;
   }
 }
 
@@ -155,14 +144,18 @@ html.ui-motion .faq__item.ui-faq-moving {
     inset: -1px;
     z-index: -1;
     border-radius: inherit;
-    background: var(--color-yellow-hover);
+    background: var(--color-blue-hover);
     opacity: 0;
     content: '';
     transition: opacity 0.2s ease-out;
   }
 
   html.ui-motion .arrow::before {
-    background: var(--color-yellow-soft);
+    background: var(--color-gold);
+  }
+
+  html.ui-motion .all-promotions::before {
+    background: var(--color-blue);
   }
 
   html.ui-motion :is(.card__buy, .all-promotions, .arrow):hover {
@@ -173,15 +166,15 @@ html.ui-motion .faq__item.ui-faq-moving {
     opacity: 1;
   }
 
-  html.ui-motion :is(.card__buy, .all-promotions, .arrow):active::before {
-    background: var(--color-yellow-active);
+  html.ui-motion .all-promotions:active::before {
+    background: var(--color-blue-hover);
   }
 
   html.ui-motion .card__buy:hover {
-    background: var(--color-yellow);
+    background: var(--color-blue);
   }
 
-  /* Напис темнішає, коли заливка вже проступила */
+  /* Колір напису змінюється, коли заливка вже проступила */
   html.ui-motion :is(.all-promotions, .arrow):hover {
     background: none;
     transition:

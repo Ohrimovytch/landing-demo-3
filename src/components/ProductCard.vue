@@ -65,11 +65,11 @@ defineProps({
   flex-direction: column;
   gap: 16px;
   height: 100%;
-  padding: 16px 8px;
+  padding: 15px 7px 9px;
   border: 1px solid var(--color-card-border);
   border-radius: var(--radius-card);
   background: var(--color-card);
-  color: var(--color-text-dark);
+  line-height: 1.219;
 }
 
 .card__image {
@@ -83,6 +83,7 @@ defineProps({
 }
 
 .card__name {
+  min-height: 3.657em;
   font-size: 0.875rem;
   font-weight: 500;
   overflow-wrap: anywhere;
@@ -104,7 +105,7 @@ defineProps({
 }
 
 .card__price {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -117,22 +118,18 @@ defineProps({
   width: 46px;
   height: 40px;
   border-radius: 8px;
-  background: var(--color-yellow);
-  color: var(--color-text-dark);
+  background: var(--color-blue);
+  color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
 }
 
 .card__buy:hover {
-  background: var(--color-yellow-hover);
+  background: var(--color-blue-hover);
 }
 
 .card__buy:active {
-  background: var(--color-yellow-active);
-}
-
-.card__buy:focus-visible {
-  outline-color: var(--color-text-dark);
+  background: var(--color-blue-hover);
 }
 
 .card__buy-text {
@@ -141,12 +138,12 @@ defineProps({
 
 @media (min-width: 768px) {
   .card {
-    padding: 24px;
+    padding: 23px;
   }
 
   .card__image {
     height: auto;
-    aspect-ratio: 355 / 399;
+    aspect-ratio: 353 / 399;
   }
 
   .card__name {
@@ -160,18 +157,50 @@ defineProps({
   }
 
   .card__price {
-    font-size: 1.75rem;
+    font-size: 2rem;
   }
 
   .card__buy {
     width: auto;
     height: 48px;
     padding-inline: 24px;
-    border-radius: var(--radius-pill);
   }
 
   .card__buy-text {
     display: inline;
+  }
+
+  /* Ціна й кнопка лишаються в одному рядку на вузьких картках */
+  .card__footer {
+    min-height: 57px;
+    container-type: inline-size;
+  }
+
+  @container (max-width: 296px) {
+    .card__price {
+      font-size: 1.625rem;
+    }
+
+    .card__buy {
+      padding-inline: 16px;
+    }
+  }
+
+  @container (max-width: 246px) {
+    .card__buy {
+      width: 46px;
+      padding: 0;
+    }
+
+    .card__buy-text {
+      display: none;
+    }
+  }
+
+  @container (max-width: 180px) {
+    .card__price {
+      font-size: 1.375rem;
+    }
   }
 }
 
@@ -198,8 +227,9 @@ defineProps({
     padding: 4px 8px;
     border-radius: 4px;
     background: var(--color-sale);
-    color: var(--color-text);
-    font-weight: 600;
+    color: var(--color-card);
+    font-weight: 700;
+    line-height: 1.25;
   }
 
   .card--featured .card__name {
@@ -214,6 +244,13 @@ defineProps({
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
+    container-type: normal;
+  }
+}
+
+@media (min-width: 1440px) {
+  .card--featured {
+    row-gap: 56px;
   }
 }
 </style>
